@@ -552,3 +552,24 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
   }
   window.MARKETS.push(...NEW);
 })();
+
+/* ---------- Verified 2026/27 data: update 29. 11. 2026 ---------- */
+(() => {
+  const U = {
+    "Prostějov|Náměstí T. G. Masaryka": {n:"Vánoční jarmark – nám. T. G. Masaryka",f:"2026-11-25",t:"2026-12-23",web:"https://www.prostejov.eu/",tags:["kluziste","strom"],
+      d:"Vánoční jarmark s kluzištěm na hlavním náměstí. Strom se rozsvítí 27. 11. v 17:00, některé stánky s občerstvením zůstanou do 26. 12."},
+    "Chomutov|Náměstí 1. máje": {n:"Chomutovské Vánoce",f:"2026-11-28",t:"2026-12-23",h:"10:00–19:00",hv:1,web:"https://visit.chomutov.cz/kalendar/chomutovske-vanoce/",tags:["kolo","strom","program"],
+      d:"Vánoční trh na náměstí 1. máje s vyhlídkovým kolem a vánočním parkem. Strom se rozsvítí 29. 11. s ohňostrojem, program Chomutovských Vánoc pokračuje do 3. 1."},
+    "Jablonec nad Nisou|Mírové náměstí": {n:"Vánoční slavnosti",f:"2026-12-16",t:"2026-12-20",h:"st–so 10:00–20:00, ne 10:00–16:00",hv:1,web:"https://www.kulturajablonec.cz/akce/vanocni-slavnosti/",tags:["program"],
+      d:"Pětidenní Vánoční slavnosti se 150 prodejci v centru Jablonce. Strom na Mírovém náměstí se rozsvítí už 29. 11."},
+    "Kladno|Náměstí Starosty Pavla": {f:"2026-11-29",t:"2026-12-27",web:"https://www.kudyznudy.cz/akce/vanocni-trhy-na-namesti-starosty-pavla-v-kladne",tags:["strom","kolo","deti"],
+      d:"Vánoční trhy s charitativním stromem přání, vyhlídkovým kolem a vláčkem. Strom se rozsvítí 29. 11. v 18:00, stánky zůstanou i tři dny po Štědrém dni."},
+    "Uherské Hradiště|Masarykovo náměstí": {n:"Vánoční jarmark – Masarykovo náměstí",f:"2026-11-27",t:"2027-01-06",web:"https://www.kudyznudy.cz/akce/vanocni-cas-velky-jarmark",tags:["strom","program"],
+      d:"Malý vánoční jarmark běží od 27. 11. do 6. 1., Velký vánoční jarmark s více stánky a programem od 12. do 22. 12. Strom se rozsvítí 27. 11."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
