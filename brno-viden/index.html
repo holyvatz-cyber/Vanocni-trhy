@@ -151,7 +151,7 @@ section.view.on{display:block}
   <p class="mut" style="margin-top:-6px">Klepněte a otevře se trasa z místa, kde právě jste.</p><p class="small" style="margin-top:-4px">Na iPhonu se k hotelu otevřou Apple Mapy, jinak Google Mapy.</p>
   <div class="qn" id="qn"></div>
   <h2 style="margin-top:28px">Punčometr</h2>
-  <p class="mut" style="margin-top:-6px">Kdo vypije nejvíc? Putu počítá svařáky, ostatní punč. Počítá se v tomhle telefonu.</p>
+  <p class="mut" style="margin-top:-6px">Kdo vypije nejvíc? Putu, Jarin a Nikola počítají svařáky, ostatní punč. Počítá se v tomhle telefonu.</p>
   <div class="punch" id="punch"></div>
   <h2 style="margin-top:28px">Do Vídně v němčině</h2>
   <div class="phr" id="phr"></div>
@@ -317,7 +317,8 @@ const MK=[
   ["Maria-Theresien-Platz","Vánoční vesnička mezi muzei.","ověřit","Maria-Theresien-Platz Weihnachtsdorf"]]}
 ];
 const PHR=[["Zwei Punsch, bitte.","Dva punče, prosím."],["Was kostet das?","Kolik to stojí?"],["Kann ich mit Karte zahlen?","Můžu platit kartou?"],["Ich möchte das Häferl zurückgeben.","Chci vrátit hrnek (zálohu)."],["Darf der Hund mit hinein?","Může pes dovnitř?"],["Frohe Weihnachten!","Veselé Vánoce!"]];
-const PEOPLE=["Václav","Putu","Daný","Lukáš"];
+const PEOPLE=["Václav","Putu","Daný","Lukáš","Jarin","Nikola"];
+const MULLED=["Putu","Jarin","Nikola"];
 const PACK=["Občanky (4×)","Jízdenky na vlak (v mobilu)","Platební karta + pár eur","Nabíječky a powerbanka","Teplé boty, čepice, rukavice","Plavky do hotelového bazénu","Batoh na dárky z trhů","Léky a náplasti","Parkovací info / rezervace hotelu","Taška na hrnky ze svařáku"];
 const OSK=["Pas zvířete (očkování proti vzteklině)","Přepravní taška na vlak","Vodítko + postroj","Lehký náhubek pro Vídeň","Oblečka / bundička","Miska a láhev vody","Granule a pamlsky","Sáčky na exkrementy","Deka nebo pelíšek na pokoj","Oblíbená hračka"];
 
@@ -348,7 +349,7 @@ $("#phr").innerHTML=PHR.map(p=>`<div><b>${esc(p[0])}</b><span class="mut">${esc(
 
 /* ---------- punch counter ---------- */
 let punch=store.get("punch",{});
-const unit=(p,n)=>{const w=p==="Putu"?["svařák","svařáky","svařáků"]:["punč","punče","punčů"];return n===1?w[0]:n>=2&&n<=4?w[1]:w[2]};
+const unit=(p,n)=>{const w=MULLED.includes(p)?["svařák","svařáky","svařáků"]:["punč","punče","punčů"];return n===1?w[0]:n>=2&&n<=4?w[1]:w[2]};
 const renderPunch=()=>{$("#punch").innerHTML=PEOPLE.map(p=>`<div class="card"><span>${esc(p)}</span><b>${punch[p]||0}</b><span class="small">${unit(p,punch[p]||0)}</span><div class="row"><button type="button" data-p="${esc(p)}" data-d="-1" aria-label="Ubrat ${esc(p)}">−</button><button type="button" data-p="${esc(p)}" data-d="1" aria-label="Přidat ${esc(p)}">+</button></div></div>`).join("")};
 $("#punch").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=b.dataset.p;punch[p]=Math.max(0,(punch[p]||0)+ +b.dataset.d);store.set("punch",punch);renderPunch()});
 
