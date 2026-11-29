@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Advent Brno a Vídeň</title>
+<meta name="theme-color" content="#2a0d17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Brno–Vídeň">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE everyday, family trip with a festive glow
+   IDEA a winter railway ticket + advent calendar: two lit cities joined by one train line
+   PICTURE night skyline: Brno (Petrov, Špilberk) — railjet with tiny Oskárek — Vienna (Stephansdom, Riesenrad)
+   COLOUR wine-dark ground #2a0d17, candle gold #ffcf6e, frost #f4ece4, holly red #e0473c
+   TYPE Young Serif display + Figtree text
+   LAYOUT hero scene + countdown, then tabbed sections; bottom tab bar on phones, top bar on wide */
+:root{color-scheme:dark;--bg:#2a0d17;--bg2:#3a1320;--card:#451a28;--line:#6b3242;--ink:#f6eee6;--mut:#d9c3c0;--gold:#ffcf6e;--red:#ef5a4c;--pine:#7fc29b}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+a{color:var(--gold)}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,6vw,50px)}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:14px}
+h3{font-size:20px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+.hero{position:relative;background:linear-gradient(#160610,#2a0d17 75%);padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-bottom:6px}
+.sub{color:var(--mut);margin:6px 0 0}
+.cd{display:flex;gap:10px}
+.cd div{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-align:center;min-width:64px}
+.cd b{display:block;font:400 28px/1 "Young Serif",serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.cd span{font-size:13px;color:var(--mut)}
+.fig{position:relative;height:clamp(200px,34vw,330px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.crew{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 22px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;font-weight:600}
+.chip i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;color:#2a0d17;font-weight:800}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#1d0810f2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px);backdrop-filter:blur(8px)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:600;min-height:56px}
+nav.tabs a svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8}
+nav.tabs a[aria-current=page]{color:var(--gold)}
+@media(min-width:900px){body{padding-bottom:0}nav.tabs{position:sticky;top:0;bottom:auto;border-top:0;border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:6px}nav.tabs a{flex-direction:row;font-size:15px;padding:14px 16px;min-height:0;gap:8px}}
+section.view{display:none;padding:26px 0 40px}
+section.view.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card p{margin:6px 0 0}
+.mut{color:var(--mut)}
+.small{font-size:14px;color:var(--mut)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px}
+.days button{flex:none;font:600 15px Figtree,sans-serif;color:var(--ink);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-height:44px;cursor:pointer;text-align:left}
+.days button small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.days button[aria-pressed=true]{background:var(--gold);color:#2a0d17;border-color:var(--gold)}
+.days button[aria-pressed=true] small{color:#5a2a1e}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl time{font:400 20px/1.2 "Young Serif",serif;color:var(--gold);white-space:nowrap}
+.tl b{display:block;font-size:17px}
+.tl p{margin:2px 0 0;color:var(--mut)}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 8px;margin:6px 6px 0 0;background:#ffffff14;color:var(--ink)}
+.tag.dog{background:#7fc29b33;color:#c7f0d6}
+.mk{display:grid;gap:10px}
+.mk .card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start}
+.mk h3{font-size:19px}
+.hrs{white-space:nowrap;color:var(--gold);font-weight:600;font-size:15px;text-align:right}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:12px;background:var(--gold);color:#2a0d17;font-weight:800;text-decoration:none;border:0;font-size:15px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.city{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.city:first-child{margin-top:0}
+.check{list-style:none;margin:0;padding:0}
+.check li label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check input{appearance:none;flex:none;width:24px;height:24px;margin-top:1px;border:2px solid var(--gold);border-radius:7px;display:grid;place-items:center;cursor:pointer}
+.check input:checked{background:var(--gold)}
+.check input:checked::after{content:"";width:7px;height:12px;border:solid #2a0d17;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.check input:checked+span{color:var(--mut);text-decoration:line-through}
+.check input:focus-visible,.btn:focus-visible,.days button:focus-visible,nav.tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.bar{height:10px;border-radius:9px;background:var(--bg2);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));width:0;transition:width .4s}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;font:16px Figtree,sans-serif;background:var(--bg2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:44px}
+.punch{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.punch .card{text-align:center;padding:14px}
+.punch b{display:block;font:400 40px/1.1 "Young Serif",serif;color:var(--gold)}
+.punch .row{justify-content:center}
+.punch button{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:22px;cursor:pointer}
+.phr{display:grid;gap:8px}
+.phr div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.phr b{color:var(--gold);font-weight:600}
+.qn{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.qn a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}.qn a span{color:var(--gold);font-size:14px;white-space:nowrap}.qn a.h{background:var(--gold);color:#2a0d17;border-color:var(--gold)}.qn a.h span{color:#5a2a1e}.nb{min-height:40px;padding:0 14px;font-size:14px}
+.note{border-left:3px solid var(--gold);padding:4px 0 4px 14px;margin:14px 0;color:var(--mut)}
+.today{background:linear-gradient(135deg,#5b1d2c,#451a28);border-color:#8a4152}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap top">
+    <div>
+      <h1>Advent v Brně a ve Vídni</h1>
+      <p class="sub">13.–15. prosince 2026 · Hotel Cosmopolitan Bobycentrum</p>
+    </div>
+    <div><p class="small" style="margin:0 0 4px">Do odjezdu</p><div class="cd" id="cd" aria-live="polite">
+      <div><b id="cdD">–</b><span>dní</span></div>
+      <div><b id="cdH">–</b><span>hodin</span></div>
+      <div><b id="cdM">–</b><span>minut</span></div>
+    </div></div>
+  </div>
+  <div class="fig" id="fig" role="img" aria-label="Noční obrysy Brna a Vídně spojené vlakem, ve kterém sedí pejsek"><svg id="scene"></svg></div>
+  <div class="wrap crew" aria-label="Kdo jede">
+    <span class="chip"><i style="background:#ffcf6e">V</i>Václav</span>
+    <span class="chip"><i style="background:#ef8a7c">P</i>Putu</span>
+    <span class="chip"><i style="background:#f4c2d0">D</i>Daný</span>
+    <span class="chip"><i style="background:#9ec9f0">L</i>Lukáš</span>
+    <span class="chip"><i style="background:#7fc29b">O</i>Oskárek</span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sekce">
+  <a href="#domu"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9H3z"/><path d="M10 20v-6h4v6"/></svg>Domů</a>
+  <a href="#plan"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plán</a>
+  <a href="#trhy"><svg viewBox="0 0 24 24"><path d="M12 3l6 9h-3l4 6H5l4-6H6z"/><path d="M12 18v3"/></svg>Trhy</a>
+  <a href="#cesta"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>Cesta</a>
+  <a href="#oskarek"><svg viewBox="0 0 24 24"><circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="14" cy="5" r="2"/><path d="M12 12c-3 0-5 3-5 5.5S9 20 12 19s5 1 5-1.5S15 12 12 12z"/></svg>Oskárek</a>
+  <a href="#sbalit"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2"/><path d="M9 7V4h6v3M8 13l3 3 5-5"/></svg>Sbalit</a>
+</nav>
+
+<main class="wrap">
+
+<section class="view" id="v-domu">
+  <div class="grid">
+    <div class="card today" id="todayCard"></div>
+    <div class="card">
+      <h3>Jak to bude</h3>
+      <p><b>Neděle:</b> v 10:00 vyrážíme autem. Odpoledne se ubytujeme a večer vyrazíme na brněnské trhy.</p>
+      <p><b>Pondělí:</b> v klidu se nasnídáme a kolem 10:00 jedeme vlakem do Vídně. Zpátky večer, cesta trvá zhruba 1,5 hodiny.</p>
+      <p><b>Úterý:</b> dopoledne ještě Brno, po obědě domů.</p>
+    </div>
+  </div>
+  <h2 style="margin-top:28px">Navigace</h2>
+  <p class="mut" style="margin-top:-6px">Klepněte a otevře se trasa z místa, kde právě jste.</p><p class="small" style="margin-top:-4px">Na iPhonu se k hotelu otevřou Apple Mapy, jinak Google Mapy.</p>
+  <div class="qn" id="qn"></div>
+  <h2 style="margin-top:28px">Svařákometr</h2>
+  <p class="mut" style="margin-top:-6px">Kdo vypije nejvíc punčů? Počítá se v tomhle telefonu.</p>
+  <div class="punch" id="punch"></div>
+  <h2 style="margin-top:28px">Do Vídně v němčině</h2>
+  <div class="phr" id="phr"></div>
+</section>
+
+<section class="view" id="v-plan">
+  <h2>Plán po dnech</h2>
+  <div class="days" id="days" role="group" aria-label="Vyber den"></div>
+  <ol class="tl" id="tl"></ol>
+  <p class="small" style="margin-top:14px">Časy jsou orientační. Vlaky ověřte, až budou v prodeji spoje na pondělí 14. 12.</p>
+</section>
+
+<section class="view" id="v-trhy">
+  <h2>Vánoční trhy</h2>
+  <div id="markets"></div>
+  <p class="small" style="margin-top:16px">Otevírací doby podle austria.info a wien.info, stav k 29. 11. 2026. Brněnské trhy mívají stánky zhruba 10–20/21 h a gastro stánky otevřené déle.</p>
+</section>
+
+<section class="view" id="v-cesta">
+  <h2>Cesta a doprava</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Hotel</h3>
+      <p>Cosmopolitan Bobycentrum, Sportovní 2a, Brno. Leží na kraji centra u Lužánek.</p>
+      <p class="mut">Check-in od 15:00, check-out do 11:00. Hotel má wellness s bazénem.</p>
+      <div class="row">
+        <span id="hotelNav"></span>
+        <a class="btn ghost" href="https://www.hotelcosmopolitan.cz">Web hotelu</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Auto a parkování</h3>
+      <p>Hotel má podzemní garáž, ale je malá a má úzký vjezd. U hotelu je i parkoviště.</p>
+      <p class="mut">Místo si předem potvrďte s hotelem. Auto pak nechte tři dny stát, do centra se dojde pěšky přes Lužánky (asi 20–25 minut).</p>
+    </div>
+    <div class="card">
+      <h3>Vlak Brno – Vídeň</h3>
+      <p>Railjet jede z Brna hl. n. do Wien Hauptbahnhof bez přestupu, cesta trvá asi 1 h 26 min. Přes den jezdí zhruba každé dvě hodiny.</p>
+      <p class="mut">13. 12. začíná platit nový jízdní řád, takže časy ověřte až těsně před koupí. Pro čtyři lidi porovnejte skupinovou slevu ČD, ÖBB Sparschiene a RegioJet.</p>
+      <div class="row">
+        <a class="btn" href="https://www.cd.cz">ČD</a>
+        <a class="btn ghost" href="https://www.oebb.at/cs/">ÖBB</a>
+        <a class="btn ghost" href="https://www.regiojet.cz">RegioJet</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Hotel ↔ nádraží</h3>
+      <p>Jsou to asi 4 km. Bolt nebo taxi to ujede zhruba za 9 minut a stojí kolem 150 Kč. Ve čtyřech je to nejpohodlnější.</p>
+      <p class="mut">Po Brně platí jízdenky MHD i bezkontaktní karta přiložená ke čtečce ve voze. Spoje najdete na IDOS.</p>
+      <div class="row"><a class="btn ghost" href="https://idos.cz">IDOS</a></div>
+    </div>
+    <div class="card">
+      <h3>MHD ve Vídni</h3>
+      <p>Z hlavního nádraží jede U1 na Stephansplatz a Karlsplatz. Ke Schönbrunnu dojedete z Karlsplatz linkou U4 do stanice Schönbrunn.</p>
+      <p class="mut">Vyplatí se celodenní jízdenka. Koupíte ji v automatu nebo v aplikaci Wiener Linien.</p>
+      <div class="row"><a class="btn ghost" href="https://www.wienerlinien.at">Wiener Linien</a></div>
+    </div>
+    <div class="card">
+      <h3>Doklady</h3>
+      <p>Každý potřebuje občanku. Oskárek potřebuje pas zvířete s platným očkováním proti vzteklině.</p>
+      <p class="mut">Na trzích se dá platit kartou, hotovost v eurech se hodí na zálohu za hrnek (Häferl). Hrnek si můžete nechat jako suvenýr.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-oskarek">
+  <h2>Oskárkův koutek</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Pravidla na cestě</h3>
+      <p><b>Vlak ÖBB:</b> malý pes v přepravní tašce jede zdarma. Bez tašky potřebuje vodítko a psí jízdenku za 3,70 €.</p>
+      <p><b>Vídeň:</b> v MHD a na rušných místech počítejte s vodítkem i náhubkem, pokud pes nesedí v tašce.</p>
+      <p><b>Hotel:</b> předem napište, že přijedete se psem. Zeptejte se na poplatek a na to, jestli může zůstat sám na pokoji.</p>
+    </div>
+    <div class="card">
+      <h3>Na trzích</h3>
+      <p>Na Rathausplatz a ve Schönbrunnu bývá večer narváno. V davu ho noste v náruči nebo v tašce.</p>
+      <p class="mut">Pozor na horký punč a jídlo popadané na zemi. Plánujte pauzy, Oskárek má krátké nožičky a dlouhý den. Ráno a večer ho vezměte na procházku do Lužánek.</p>
+    </div>
+  </div>
+  <h3 style="margin:22px 0 4px">Oskárkův balíček</h3>
+  <div class="bar"><i id="obar"></i></div>
+  <p class="small" id="ocount"></p>
+  <ul class="check" id="olist"></ul>
+</section>
+
+<section class="view" id="v-sbalit">
+  <h2>Co nezapomenout</h2>
+  <div class="bar"><i id="pbar"></i></div>
+  <p class="small" id="pcount"></p>
+  <ul class="check" id="plist"></ul>
+  <form class="add" id="addf">
+    <label for="addi" class="small" style="position:absolute;left:-9999px">Přidat položku</label>
+    <input id="addi" placeholder="Přidat věc…" autocomplete="off">
+    <button class="btn" type="submit">Přidat</button>
+  </form>
+  <div class="row"><button class="btn ghost" id="reset" type="button">Odškrtnout vše znovu</button></div>
+  <p class="small" style="margin-top:12px">Zaškrtnutí se ukládá jen v tomhle telefonu. Každý si může vést svůj seznam.</p>
+</section>
+
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{const v=localStorage.getItem("bv26-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("bv26-"+k,JSON.stringify(v))}catch(e){}}};
+const HOTEL="Hotel Cosmopolitan Bobycentrum, Sportovní 2a, Brno";
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const gdir=(q,m)=>"https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q)+"&travelmode="+(m||"walking");
+const adir=(q,m)=>"https://maps.apple.com/?daddr="+encodeURIComponent(q)+"&dirflg="+({driving:"d",transit:"r"}[m]||"w");
+const navBtns=(q,m,label)=>{if(q==="HOTEL")q=HOTEL;return `<a class="btn nb" href="${gdir(q,m)}">${esc(label||"Navigovat")}</a>`+(IOS?`<a class="btn ghost nb" href="${adir(q,m)}">Apple Mapy</a>`:"")};
+const mode={walking:"pěšky",driving:"autem",transit:"MHD"};
+const QUICK=[["Hotel","autem","HOTEL","driving"],["Hotel","pěšky","HOTEL","walking"],["Brno hl. nádraží","","Brno hlavní nádraží","driving"],["Zelný trh","","Zelný trh Brno","walking"],["Náměstí Svobody","","náměstí Svobody Brno","walking"],["Wien Hauptbahnhof","","Wien Hauptbahnhof","transit"],["Schönbrunn","","Schloss Schönbrunn Weihnachtsmarkt","transit"],["Rathausplatz","","Rathausplatz Wien","transit"]];
+const map=q=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);
+
+/* ---------- data ---------- */
+const DAYS=[
+ {id:"ne",name:"Neděle 13. 12.",sub:"Příjezd · Brno",items:[
+  ["10:00","Odjezd autem","Do auta nezapomeňte Oskárkovu tašku, misku a pas.",[]],
+  ["~13:30","Příjezd k hotelu","Čas záleží na provozu. Auto do garáže, zavazadla nechte na recepci (pokoje jsou od 15:00).",["dog"],"HOTEL","driving"],
+  ["14:00","Oběd a Lužánky","Najíte se poblíž a Oskárek se proběhne v parku hned u hotelu.",["dog"],"Lužánky Brno","walking"],
+  ["15:00","Check-in","Chvilka odpočinku na pokoji, pak se teple obléct.",[],"HOTEL","walking"],
+  ["16:00","Moravské náměstí","Kluziště pod Joštem a první svařák. Začne se stmívat a rozsvítí se světla.",[],"Moravské náměstí Brno","walking"],
+  ["16:45","Náměstí Svobody","Hlavní strom a pódium, večer tu hraje živá hudba.",[],"náměstí Svobody Brno","walking"],
+  ["17:30","Zelný trh","Nejvíc stánků je tady, hlavně řemeslníci a lidové tradice. Kupte si trdelník.",[],"Zelný trh Brno","walking"],
+  ["19:00","Večeře v centru","Pak Dominikánské náměstí a nádvoří Staré radnice.",[],"Dominikánské náměstí Brno","walking"],
+  ["21:00","Zpět do hotelu","Pěšky nebo Boltem.",[],"HOTEL","walking"]]},
+ {id:"po",name:"Pondělí 14. 12.",sub:"Celý den Vídeň",items:[
+  ["08:30","Klidná snídaně","Mezitím ranní procházka s Oskárkem v Lužánkách.",["dog"],"Lužánky Brno","walking"],
+  ["09:35","Bolt na nádraží","Jízda trvá asi 9 minut. Oskárek pojede v tašce.",["dog"],"Brno hlavní nádraží","driving"],
+  ["~10:00","Railjet do Vídně","Cesta trvá asi 1 h 26 min. Konkrétní spoj ověřte po změně jízdního řádu.",[]],
+  ["11:30","Wien Hauptbahnhof","Kupte si celodenní jízdenku na MHD, pak U1 na Karlsplatz a odtud U4 do Schönbrunnu.",[],"Wien Hauptbahnhof","transit"],
+  ["12:00","Schönbrunn a oběd","Trh před zámkem, otevřeno 10–21 h. K obědu něco teplého přímo u stánků.",["dog"],"Schloss Schönbrunn Weihnachtsmarkt","transit"],
+  ["14:30","Karlsplatz","Klidnější trh s řemesly před Karlskirche.",[],"Karlsplatz Weihnachtsmarkt Wien","transit"],
+  ["15:15","Stephansplatz a Graben","Dóm a vánočně osvětlené ulice.",[],"Stephansplatz Wien","transit"],
+  ["16:15","Maria-Theresien-Platz a Spittelberg","Spittelberg má úzké uličky a nejhezčí dárky.",[],"Spittelberg Weihnachtsmarkt Wien","walking"],
+  ["17:15","Rathausplatz za tmy","Hlavní Christkindlmarkt a světelné stromy, otevřeno do 22 h. V davu vezměte Oskárka do náruče.",["dog"],"Rathausplatz Wien","walking"],
+  ["19:30","Zpět na Hauptbahnhof","Večerní railjet kolem 20:00, v Brně kolem 21:30, pak Bolt do hotelu.",[],"Wien Hauptbahnhof","transit"]]},
+ {id:"ut",name:"Úterý 15. 12.",sub:"Brno · odjezd",items:[
+  ["08:00","Ranní Lužánky","Oskárkova ranní procházka.",["dog"],"Lužánky Brno","walking"],
+  ["08:30","Snídaně a bazén","Hodina ve wellness, ať se rozhýbou nohy po Vídni.",[]],
+  ["10:45","Check-out","Zavazadla nechte v hotelu nebo rovnou v autě.",[]],
+  ["11:15","Petrov a Špilberk","Výhled na Brno. Pak dolů na Zelný trh pro poslední dárky.",["dog"],"Hrad Špilberk Brno","walking"],
+  ["13:00","Oběd","A poslední svařák na cestu (řidič dá dětský punč).",[]],
+  ["14:30","Odjezd domů","Šťastnou cestu!",[]]]}
+];
+const MK=[
+ {city:"Brno",hint:"Pěšky z hotelu přes Lužánky",list:[
+  ["Zelný trh","Nejvíc stánků. Polovina míst patří řemeslníkům a lidovým tradicím.","stánky ~10–20 h","Zelný trh Brno"],
+  ["Náměstí Svobody","Hlavní strom, pódium a živá hudba.","~10–20 h","náměstí Svobody Brno"],
+  ["Moravské náměstí (Jošt)","Kluziště, otevřené 10–21 h ve dvouhodinových blocích.","kluziště 10–21 h","Moravské náměstí Brno"],
+  ["Dominikánské náměstí","Hlavně gastro. Promítání pohádek na zeď kostela sv. Michala.","~10–21 h","Dominikánské náměstí Brno"],
+  ["Nádvoří Staré radnice","Malý trh u brněnského draka.","~10–20 h","Stará radnice Brno"]]},
+ {city:"Vídeň",hint:"Pondělí 14. 12. (všední den)",list:[
+  ["Rathausplatz – Christkindlmarkt","Největší a nejslavnější trh ve Vídni. Nejhezčí je po setmění.","10–22 h","Rathausplatz Wien"],
+  ["Schönbrunn","Trh před zámkem, je otevřený až do 6. 1.","10–21 h","Weihnachtsmarkt Schloss Schönbrunn"],
+  ["Belvedere","Trh před Horním Belvederem, kousek od hlavního nádraží.","Po–Pá 11–22 h","Weihnachtsmarkt Belvedere Wien"],
+  ["Spittelberg","Biedermeierové uličky, rukodělné dárky.","ověřit, ve všední dny spíš odpoledne","Spittelberg Weihnachtsmarkt"],
+  ["Karlsplatz","Řemesla a umělci před Karlskirche.","ověřit","Karlsplatz Weihnachtsmarkt"],
+  ["Stephansplatz","Trh přímo u dómu sv. Štěpána.","ověřit","Stephansplatz Weihnachtsmarkt"],
+  ["Maria-Theresien-Platz","Vánoční vesnička mezi muzei.","ověřit","Maria-Theresien-Platz Weihnachtsdorf"]]}
+];
+const PHR=[["Zwei Punsch, bitte.","Dva punče, prosím."],["Was kostet das?","Kolik to stojí?"],["Kann ich mit Karte zahlen?","Můžu platit kartou?"],["Ich möchte das Häferl zurückgeben.","Chci vrátit hrnek (zálohu)."],["Darf der Hund mit hinein?","Může pes dovnitř?"],["Frohe Weihnachten!","Veselé Vánoce!"]];
+const PEOPLE=["Václav","Putu","Daný","Lukáš"];
+const PACK=["Občanky (4×)","Jízdenky na vlak (v mobilu)","Platební karta + pár eur","Nabíječky a powerbanka","Teplé boty, čepice, rukavice","Plavky do hotelového bazénu","Batoh na dárky z trhů","Léky a náplasti","Parkovací info / rezervace hotelu","Taška na hrnky ze svařáku"];
+const OSK=["Pas zvířete (očkování proti vzteklině)","Přepravní taška na vlak","Vodítko + postroj","Lehký náhubek pro Vídeň","Oblečka / bundička","Miska a láhev vody","Granule a pamlsky","Sáčky na exkrementy","Deka nebo pelíšek na pokoj","Oblíbená hračka"];
+
+/* ---------- routing ---------- */
+const VIEWS=["domu","plan","trhy","cesta","oskarek","sbalit"];
+const route=()=>{const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:"domu";VIEWS.forEach(x=>{$("#v-"+x).classList.toggle("on",x===v)});document.querySelectorAll("nav.tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")})};
+addEventListener("hashchange",route);
+
+/* ---------- countdown & today ---------- */
+const START=new Date("2026-12-13T10:00:00+01:00"),END=new Date("2026-12-15T18:00:00+01:00");
+const tick=()=>{const n=new Date(),d=START-n;if(d>0){$("#cdD").textContent=Math.floor(d/864e5);$("#cdH").textContent=Math.floor(d/36e5)%24;$("#cdM").textContent=Math.floor(d/6e4)%60}else{$("#cd").innerHTML=n<END?'<div><b>Jsme tu!</b><span>užívejte</span></div>':'<div><b>Bylo to krásné</b><span>advent 2026</span></div>'}};
+const todayIdx=()=>{const n=new Date(),k=n.toLocaleDateString("sv-SE",{timeZone:"Europe/Prague"});return {"2026-12-13":0,"2026-12-14":1,"2026-12-15":2}[k]};
+const renderToday=()=>{const i=todayIdx(),c=$("#todayCard");if(i===undefined){const d=Math.ceil((START-new Date())/864e5);c.innerHTML=d>0?`<h3>Za ${d} ${d===1?"den":d<5?"dny":"dní"} vyrážíme</h3><p>Do té doby koupit jízdenky na pondělí, napsat hotelu kvůli Oskárkovi a zkontrolovat jeho pas.</p><div class="row"><a class="btn" href="#sbalit">Checklist</a><a class="btn ghost" href="#plan">Plán</a></div>`:`<h3>Advent 2026 je za námi</h3><p>Díky za krásné tři dny.</p>`;return}const n=new Date(),hm=n.toLocaleTimeString("cs-CZ",{timeZone:"Europe/Prague",hour:"2-digit",minute:"2-digit"});const it=DAYS[i].items.find(x=>x[0].replace("~","")>=hm)||DAYS[i].items.at(-1);c.innerHTML=`<p class="small">${esc(DAYS[i].name)} · teď dál</p><h3 style="margin-top:4px">${esc(it[0])} ${esc(it[1])}</h3><p>${esc(it[2])}</p><div class="row"><a class="btn" href="#plan">Celý den</a></div>`};
+
+/* ---------- plan ---------- */
+let day=todayIdx()??0;
+const renderDays=()=>{$("#days").innerHTML=DAYS.map((d,i)=>`<button type="button" aria-pressed="${i===day}" data-i="${i}">${esc(d.name)}<small>${esc(d.sub)}</small></button>`).join("");$("#tl").innerHTML=DAYS[day].items.map(x=>`<li><time>${esc(x[0])}</time><div><b>${esc(x[1])}</b>${x[2]?`<p>${esc(x[2])}</p>`:""}${x[3].includes("dog")?'<span class="tag dog">s Oskárkem</span>':""}${x[4]?`<div class="row" style="margin-top:8px">${navBtns(x[4],x[5])}<span class="tag">${mode[x[5]]}</span></div>`:""}</div></li>`).join("")};
+$("#days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;day=+b.dataset.i;renderDays()});
+
+/* ---------- markets ---------- */
+$("#markets").innerHTML=MK.map(c=>`<div class="city"><h3 style="font-size:24px">${esc(c.city)}</h3><span class="small">${esc(c.hint)}</span></div><div class="mk">${c.list.map(m=>`<div class="card"><div><h3>${esc(m[0])}</h3><p class="mut">${esc(m[1])}</p></div><div class="hrs">${esc(m[2])}</div><div class="row" style="grid-column:1/-1;margin-top:4px">${navBtns(m[3],c.city==="Brno"?"walking":"transit")}<a class="btn ghost nb" href="${map(m[3])}">Mapa</a></div></div>`).join("")}</div>`).join("");
+
+/* ---------- quick nav ---------- */
+$("#qn").innerHTML=QUICK.map((q,i)=>{const d=q[2]==="HOTEL"?HOTEL:q[2];return `<a class="${i<2?"h":""}" href="${IOS&&i<2?adir(d,q[3]):gdir(d,q[3])}"><b>${esc(q[0])}</b><span>${esc(q[1]||mode[q[3]])} →</span></a>`}).join("");
+$("#hotelNav").innerHTML=navBtns("HOTEL","driving","Navigovat autem");
+/* ---------- phrases ---------- */
+$("#phr").innerHTML=PHR.map(p=>`<div><b>${esc(p[0])}</b><span class="mut">${esc(p[1])}</span></div>`).join("");
+
+/* ---------- punch counter ---------- */
+let punch=store.get("punch",{});
+const renderPunch=()=>{$("#punch").innerHTML=PEOPLE.map(p=>`<div class="card"><span>${esc(p)}</span><b>${punch[p]||0}</b><div class="row"><button type="button" data-p="${esc(p)}" data-d="-1" aria-label="Ubrat ${esc(p)}">−</button><button type="button" data-p="${esc(p)}" data-d="1" aria-label="Přidat ${esc(p)}">+</button></div></div>`).join("")};
+$("#punch").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const p=b.dataset.p;punch[p]=Math.max(0,(punch[p]||0)+ +b.dataset.d);store.set("punch",punch);renderPunch()});
+
+/* ---------- checklists ---------- */
+const mkList=(key,base,listEl,bar,count)=>{let extra=store.get(key+"-x",[]),done=store.get(key,{});
+ const render=()=>{const all=base.concat(extra);listEl.innerHTML=all.map((t,i)=>`<li><label><input type="checkbox" data-t="${esc(t)}" ${done[t]?"checked":""}><span>${esc(t)}</span></label></li>`).join("");const n=all.filter(t=>done[t]).length;bar.style.width=(all.length?n/all.length*100:0)+"%";count.textContent=`Sbaleno ${n} z ${all.length}`};
+ listEl.addEventListener("change",e=>{const t=e.target.dataset.t;done[t]=e.target.checked;store.set(key,done);render()});
+ render();return {add(t){if(!t||base.concat(extra).includes(t))return;extra.push(t);store.set(key+"-x",extra);render()},reset(){done={};store.set(key,done);render()}}};
+const pack=mkList("pack",PACK,$("#plist"),$("#pbar"),$("#pcount"));
+mkList("osk",OSK,$("#olist"),$("#obar"),$("#ocount"));
+$("#addf").addEventListener("submit",e=>{e.preventDefault();const v=$("#addi").value.trim();pack.add(v);$("#addi").value=""});
+$("#reset").addEventListener("click",()=>pack.reset());
+
+/* ---------- scene ---------- */
+const s=$("#scene");
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const g=H*.82;let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+ let stars="";for(let i=0;i<70;i++){stars+=`<circle cx="${(r()*W).toFixed(1)}" cy="${(r()*g*.6).toFixed(1)}" r="${(r()*1.3+.3).toFixed(2)}" fill="#fff" opacity="${(r()*.6+.2).toFixed(2)}"/>`}
+ let snow="";for(let i=0;i<40;i++){snow+=`<circle class="sn" cx="${(r()*W).toFixed(1)}" cy="${(r()*H).toFixed(1)}" r="${(r()*1.8+.6).toFixed(2)}" fill="#fff" opacity=".7" style="animation-delay:-${(r()*9).toFixed(1)}s;animation-duration:${(7+r()*6).toFixed(1)}s"/>`}
+ const u=Math.min(W/900,H/300)*1.0, L=W*.2, R=W*.8;
+ const win=(x,y,w,h,n)=>{let o="";for(let i=0;i<n;i++)o+=`<rect x="${x+i*(w/n)+2}" y="${y}" width="${w/n-4}" height="${h}" rx="1" fill="#ffcf6e" opacity="${.5+((i*7)%5)/10}"/>`;return o};
+ // Brno: Petrov cathedral two spires + Špilberk hill
+ const bx=L-140*u;
+ const brno=`<path d="M${bx-80*u} ${g} Q${bx+20*u} ${g-90*u} ${bx+150*u} ${g-70*u} Q${bx+260*u} ${g-60*u} ${bx+330*u} ${g}Z" fill="#3c1424"/>
+  <rect x="${bx+50*u}" y="${g-108*u}" width="${80*u}" height="${30*u}" fill="#4c1a2c"/>${win(bx+54*u,g-100*u,72*u,8*u,5)}
+  <g fill="#5a2236"><rect x="${L-32*u}" y="${g-120*u}" width="${64*u}" height="${120*u}"/><rect x="${L-30*u}" y="${g-190*u}" width="${18*u}" height="${80*u}"/><rect x="${L+12*u}" y="${g-190*u}" width="${18*u}" height="${80*u}"/>
+  <path d="M${L-32*u} ${g-188*u} L${L-21*u} ${g-250*u} L${L-10*u} ${g-188*u}Z"/><path d="M${L+10*u} ${g-188*u} L${L+21*u} ${g-250*u} L${L+32*u} ${g-188*u}Z"/></g>
+  <path d="M${L-21*u} ${g-250*u}v-10M${L+21*u} ${g-250*u}v-10" stroke="#ffcf6e" stroke-width="2"/>
+  <path d="M${L-14*u} ${g} v-${40*u} a${14*u} ${14*u} 0 0 1 ${28*u} 0 v${40*u}Z" fill="#ffcf6e" opacity=".55"/>`;
+ // Vienna: Stephansdom spire + Riesenrad
+ const vx=R;
+ let spokes="";const rr=70*u,cx=vx+120*u,cy=g-rr-20*u;for(let i=0;i<12;i++){const a=i/12*Math.PI*2;spokes+=`<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*rr}" y2="${cy+Math.sin(a)*rr}"/><rect x="${cx+Math.cos(a)*rr-4*u}" y="${cy+Math.sin(a)*rr-3*u}" width="${8*u}" height="${7*u}" fill="#ffcf6e" stroke="none" rx="1"/>`}
+ const vie=`<g class="wheel" style="transform-origin:${cx}px ${cy}px"><g stroke="#8a4152" stroke-width="1.5" fill="none"><circle cx="${cx}" cy="${cy}" r="${rr}"/>${spokes}</g></g>
+  <path d="M${cx-30*u} ${g} L${cx} ${cy} L${cx+30*u} ${g}" stroke="#6b3242" stroke-width="3" fill="none"/>
+  <g fill="#5a2236"><rect x="${vx-110*u}" y="${g-90*u}" width="${120*u}" height="${90*u}"/><path d="M${vx-110*u} ${g-90*u} L${vx-50*u} ${g-140*u} L${vx+10*u} ${g-90*u}Z" fill="#6b2a3e"/>
+  <path d="M${vx-28*u} ${g-90*u} L${vx-20*u} ${g-290*u} L${vx-12*u} ${g-90*u}Z"/><rect x="${vx-32*u}" y="${g-150*u}" width="${24*u}" height="${60*u}"/></g>
+  <path d="M${vx-100*u} ${g-125*u} l12 -8 12 8 12 -8 12 8 12 -8 12 8" stroke="#ffcf6e" stroke-width="1.2" fill="none" opacity=".6"/>${win(vx-100*u,g-60*u,100*u,10*u,6)}`;
+ // trees
+ let trees="";[W*.36,W*.42,W*.58,W*.64].forEach((x,i)=>{const h=(50+i%2*16)*u;trees+=`<path d="M${x} ${g-h} l${h*.32} ${h*.62} h-${h*.18} l${h*.28} ${h*.38} h-${h*.84} l${h*.28} -${h*.38} h-${h*.18}Z" fill="#1f5a3e"/><circle cx="${x}" cy="${g-h-3}" r="3" fill="#ffcf6e"/>`});
+ // train with Oskárek
+ const tw=Math.min(260*u*1.2,W*.34),tx=W/2-tw/2,ty=g+6,th=28*u+10;
+ const train=`<g class="train"><rect x="${tx}" y="${ty-th}" width="${tw}" height="${th}" rx="${th*.45}" fill="#c8102e"/><rect x="${tx}" y="${ty-th*.38}" width="${tw}" height="${th*.12}" fill="#f6eee6" opacity=".85"/>
+  ${[0,1,2,3].map(i=>`<rect x="${tx+tw*.14+i*tw*.17}" y="${ty-th*.82}" width="${tw*.12}" height="${th*.34}" rx="3" fill="#ffe9b0"/>`).join("")}
+  <g transform="translate(${tx+tw*.14+tw*.06},${ty-th*.5})"><ellipse cx="0" cy="-1" rx="${th*.13}" ry="${th*.1}" fill="#8a5a2b"/><circle cx="${th*.08}" cy="${-th*.14}" r="${th*.08}" fill="#b98448"/><path d="M${th*.03} ${-th*.2} l${th*.03} ${-th*.09} l${th*.04} ${th*.07}Z M${th*.1} ${-th*.2} l${th*.04} ${-th*.09} l${th*.03} ${th*.08}Z" fill="#6e4520"/></g></g>`;
+ s.innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#160610"/><stop offset="1" stop-color="#3a1320"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#sky)"/>${stars}<circle cx="${W*.5}" cy="${H*.2}" r="${18*u+6}" fill="#f6eee6" opacity=".9"/><circle cx="${W*.5+8*u+3}" cy="${H*.2-4*u}" r="${18*u+6}" fill="#1d0810"/>
+  ${brno}${vie}${trees}
+  <rect x="0" y="${g}" width="${W}" height="${H-g}" fill="#2a0d17"/><path d="M0 ${g+8} H${W}" stroke="#6b3242" stroke-width="2"/><path d="M0 ${g+14} H${W}" stroke="#6b3242" stroke-width="1" stroke-dasharray="6 10"/>
+  ${train}${snow}
+  <text x="${L}" y="${H-8}" text-anchor="middle" fill="#d9c3c0" font-size="14" font-family="Figtree">Brno</text><text x="${R}" y="${H-8}" text-anchor="middle" fill="#d9c3c0" font-size="14" font-family="Figtree">Wien</text>`};
+const st=document.createElement("style");st.textContent="@keyframes fall{from{transform:translateY(-40px)}to{transform:translateY(360px)}}.sn{animation:fall linear infinite}@keyframes spin{to{transform:rotate(360deg)}}.wheel{animation:spin 60s linear infinite}@media(prefers-reduced-motion:reduce){.sn,.wheel{animation:none}}";document.head.appendChild(st);
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+/* ---------- boot ---------- */
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+route();tick();setInterval(tick,30000);renderToday();renderDays();renderPunch();
+}
+</script>
+</body>
+</html>
