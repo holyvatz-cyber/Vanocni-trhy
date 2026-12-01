@@ -573,3 +573,28 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 1. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Litoměřice|Mírové náměstí": {n:"Adventní trhy – Mírové náměstí",f:"2026-12-11",t:"2026-12-22",h:"11:00–19:00",hv:1,web:"https://www.litomerice.cz/",tags:["strom","program"],
+      d:"Adventní trhy na jednom z největších náměstí v Česku. Strom se rozsvítil už 29. 11., stánky jsou od 11. do 22. 12."},
+    "Písek|Velké náměstí": {n:"Advent v Písku",f:"2026-11-29",t:"2027-01-03",web:"https://www.adventvpisku.cz/",tags:["kluziste","betlem","strom","program"],
+      d:"Adventní městečko s kluzištěm zdarma a zimním kinem na Velkém náměstí. Velké řemeslné trhy 11.–13. 12. i v Karlově ulici a na Kamenném mostě."},
+    "Kolín|Karlovo náměstí": {n:"Advent v Kolíně",f:"2026-11-29",t:"2026-12-20",web:"https://www.mukolin.cz/",tags:["kluziste","strom","deti"],
+      d:"Stánky, tradiční kolotoč a kluziště na Karlově náměstí. Kluziště běží až do 6. 1."},
+    "Havířov|Náměstí Republiky": {n:"Vánoční městečko",f:"2026-11-27",t:"2026-12-20",web:"https://havirov-info.cz/",tags:["strom"],
+      d:"Vánoční městečko na náměstí Republiky, strom se rozsvítil 28. 11. v 17:00."},
+    "Bratislava|Hlavné a Františkánske námestie": {f:"2026-11-26",t:"2027-01-03",h:"10:00–22:00",hv:1,web:"https://www.visitbratislava.com/sk/podujatia/bratislavske-vianocne-trhy/",tags:["strom","program","deti"],
+      d:"Hlavní trh na Hlavném námestí, program na Františkánskom, rodinná zóna na Primaciálnom a další stánky na Hviezdoslavovom námestí. Lokše, cigánska pečienka a medovina."},
+    "Košice|Vianočné trhy Hlavná ulica": {f:"2026-12-01",t:"2026-12-31",days:["2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"],h:"9:00–21:00 (24.–25. 12. zavřeno)",hv:1,web:"https://www.kosice.sk/",tags:["strom","program"],
+      d:"Stánky podél Hlavné ulice od Immaculaty po Dolnú bránu u katedrály sv. Alžběty. Další trhy: Staromestské na Dominikánskom námestí a Župné v Katově baště."},
+    "Krakov|Targi Bożonarodzeniowe Rynek Główny": {f:"2026-11-27",t:"2027-01-01",h:"ne–čt 9–22, pá–so 9–23",web:"https://krakowportal.pl/jarmark-bozonarodzeniowy-w-krakowie-2026-kiedy-otwarcie-na-rynku-glownym/",tags:["unesco","program"],
+      d:"Trh na největším středověkém náměstí Evropy, oscypek a pečené kaštany. Podle některých zdrojů potrvá až do 6. 1."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
