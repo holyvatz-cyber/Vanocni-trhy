@@ -598,3 +598,33 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 3. 12. 2026 (neighbouring countries) ---------- */
+(() => {
+  const U = {
+    "Bamberk|Weihnachtsmarkt Maxplatz": {f:"2026-11-24",t:"2026-12-23",web:"https://www.bamberg.info/"},
+    "Erfurt|Weihnachtsmarkt Domplatz": {f:"2026-11-24",t:"2026-12-22",web:"https://www.erfurt-tourismus.de/",tags:["strom","betlem","kolo"]},
+    "Würzburg|Weihnachtsmarkt": {f:"2026-11-27",t:"2026-12-23",web:"https://www.wuerzburg.de/"},
+    "Zwickau|Hauptmarkt": {n:"Zwickauer Weihnachtsmarkt",f:"2026-12-02",t:"2026-12-22",web:"https://www.sachsen-tourismus.de/typisch-sachsen/weihnachten/weihnachtsmaerkte"},
+    "Drážďany|Mittelaltermarkt Stallhof": {f:"2026-11-25",t:"2026-12-23",web:"https://www.dresden.de/",tags:["program"],
+      d:"Středověký vánoční trh v historickém Stallhofu Drážďanského zámku: řemesla, ohně, medovina a dobová hudba. Vstup je placený."},
+    "Kolín n. R.|Weihnachtsmarkt am Kölner Dom": {f:"2026-11-16",t:"2026-12-23",tags:["strom","program"],
+      d:"Trh přímo pod katedrálou s obřím světelným baldachýnem. Neděli 22. 11. (Totensonntag) má zavřeno."},
+    "Frankfurt n. M.|Weihnachtsmarkt am Römerberg": {f:"2026-11-23",t:"2026-12-22",web:"https://www.frankfurt-tourismus.de/"},
+    "Stuttgart|Stuttgarter Weihnachtsmarkt": {f:"2026-11-25",t:"2026-12-23",web:"https://www.stuttgarter-weihnachtsmarkt.de/"},
+    "Vídeň|Weihnachtsmarkt am Spittelberg": {f:"2026-11-13",t:"2026-12-23",h:"po–pá 14:00–21:30, so–ne a svátky 11:00–21:30",hv:1,web:"https://www.wien.info/en/now-on/christmas/christmas-markets-342664"},
+    "Vídeň|Weihnachtsdorf Schloss Belvedere": {n:"K&K-Markt beim Belvedere",f:"2026-11-20",t:"2026-12-31",h:"po–pá 11–21, so–ne 10–21 (24. a 31. 12. do 17)",hv:1,web:"https://www.wien.info/en/now-on/christmas/christmas-markets-342664",
+      d:"Vánoční trh před barokním Belvederem, s výhledem na zámek."},
+    "Poznaň|Betlejem Poznańskie": {f:"2026-11-20",t:"2027-01-06",web:"https://www.poznan.pl/",tags:["program"],
+      d:"Vánoční trh na Placu Wolności a od 21. 11. i na Starém Rynku. Další část Betlejem Poznańskie běží na výstavišti MTP do 20. 12."},
+    "Gdaňsk|Jarmark Bożonarodzeniowy": {f:"2026-11-20",t:"2026-12-23",web:"https://www.gdansk.pl/",tags:["kolo","deti"],
+      d:"Trh na Targu Węglowym, Královské cestě a v okolních ulicích, s kolotočem a výhledem na hradby."},
+    "Varšava|Jarmark Bożonarodzeniowy": {n:"Jarmark Warszawski – Plac Defilad",lat:52.2318,lng:21.0060,f:"2026-11-20",t:"2027-01-06",web:"https://warszawa.pl/",tags:["program"],
+      d:"Hlavní varšavský vánoční trh na Placu Defilad a Placu Centralnym pod Palácem kultury a vědy."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
