@@ -628,3 +628,28 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 5. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Žilina|Vianočné trhy Mariánske námestie": {f:"2026-11-26",t:"2027-01-01",tags:["program"],web:"https://www.zilina.sk/",
+      d:"Vánoční trhy na náměstí s podloubím pod katedrálou. Letos s tanečním pavilonem."},
+    "Trnava|Trnavské Vianoce": {n:"Advent na Trojičnom námestí",f:"2026-11-27",t:"2026-12-22",tags:["program"],web:"https://www.trnava.sk/",
+      d:"Adventní trhy na Trojičnom námestí. Od 18. do 20. 12. se konají středověké vánoční trhy."},
+    "Řezno|Christkindlmarkt Neupfarrplatz": {f:"2026-11-23",t:"2026-12-23",web:"https://www.regensburg.de/"},
+    "Chemnitz|Weihnachtsmarkt": {f:"2026-11-27",t:"2026-12-23",web:"https://www.chemnitz.de/",tags:["program"],
+      d:"Krušnohorský vánoční trh s velkou pyramidou. Hornický průvod (Bergparade) v sobotu 28. 11."},
+    "Zhořelec|Schlesischer Christkindelmarkt": {f:"2026-12-04",t:"2026-12-20",web:"https://www.goerlitz.de/",
+      d:"Slezský vánoční trh na Untermarktu. Od 11. do 13. 12. Brückenadvent na mostě do polského Zgorzelce."},
+    "Zittau|Markt": {n:"Zittauer Weihnachtsmarkt mit Lichterfest",f:"2026-12-05",t:"2026-12-13",web:"https://www.sachsen-tourismus.de/typisch-sachsen/weihnachten/weihnachtsmaerkte"},
+    "St. Wolfgang|Wolfgangseer Advent": {f:"2026-11-20",t:"2026-12-20",days:["2026-11-20","2026-11-21","2026-11-22","2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20"],h:"st–ne a 7.–8. 12.",tags:["program"]},
+    "Zakopane|Krupówki": {n:"Jarmark Bożonarodzeniowy – Plac Niepodległości",lat:49.2965,lng:19.9530,f:"2026-11-26",t:"2026-12-30",web:"https://www.rmf24.pl/regiony/zakopane/news-jarmark-bozonarodzeniowy-zakopane-2026-program-termin-i-miej,nIdn,1027727",
+      d:"Vánoční jarmark pod Tatrami na Placu Niepodległości, kousek od Krupówek. Oscypek a horalské speciality."},
+    "Vratislav|Jarmark Bożonarodzeniowy": {d:"Jeden z nejhezčích trhů v Polsku na Rynku a ulici Świdnické, 24. a 25. 12. zavřeno. Hledejte vratislavské trpaslíky!"},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
