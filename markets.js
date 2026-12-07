@@ -653,3 +653,32 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 7. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Trutnov|Krakonošovo náměstí": {n:"Trutnovské Vánoce – trhy na Krakonošově náměstí",f:"2026-12-11",t:"2026-12-20",web:"https://www.trutnov.cz/",tags:["strom","program"],
+      d:"Stánky na Krakonošově náměstí denně od 11. do 20. 12., další trhy v centru UFFO. Krampus průvod 19. 12. v 17:00."},
+    "Havlíčkův Brod|Havlíčkovo náměstí": {n:"Vánoční trhy na Havlíčkově náměstí",f:"2026-12-16",t:"2026-12-23",h:"9:00–19:00",hv:1,web:"https://tic.muhb.cz/",tags:["program","deti"],
+      d:"Vánoční trhy s kulturním programem a tvořivými dílnami. Řemeslný jarmark ve Staré radnici 13. 12."},
+    "Přerov|Masarykovo náměstí": {n:"Vánoční trhy – nám. T. G. Masaryka",f:"2026-11-29",t:"2027-01-01",web:"https://www.prerov.eu/",tags:["kluziste","strom","program"],
+      d:"16 stánků, kluziště a světelná show s videomappingem."},
+    "Šumperk|Náměstí Míru": {n:"Adventní trhy u radnice",f:"2026-11-29",t:"2026-12-26",web:"https://www.sumperk.cz/",tags:["kluziste","program"],
+      d:"Adventní trhy, koncerty a kluziště pod širým nebem na náměstí Míru u radnice."},
+    "Třinec|Náměstí Svobody": {n:"Vánoční jarmark",f:"2026-11-29",t:"2026-11-29",h:"jen 29. 11., 10:00–18:30",hv:1,web:"https://www.trisia.cz/vanocni-jarmark-2026/",
+      d:"Jednodenní vánoční jarmark na náměstí Svobody a v prostorách Trisie a kina Kosmos, s rozsvícením stromu."},
+    "Český Těšín|Náměstí ČSA": {n:"Vánoční Těšín",f:"2026-11-27",t:"2026-12-18",tags:["strom","deti"],
+      d:"Adventní program a jarmark na náměstí ČSA. Na polské straně v Cieszyně je trh od 1. do 23. 12."},
+    "Hodonín|Masarykovo náměstí": {n:"Vánoční jarmark",f:"2026-11-29",t:"2026-12-20",web:"https://www.dkhodonin.eu/",
+      d:"Řemeslný vánoční jarmark v plátěných stáncích, prodejci se střídají po týdnech a víkendech."},
+    "Břeclav|Náměstí T. G. Masaryka": {n:"Břeclavské Vánoce (sady 28. října)",f:"2026-12-12",t:"2026-12-20",web:"https://breclav.eu/kultura-kalendar-akci/breclavske-vanoce",
+      d:"Devítidenní vánoční jarmark v sadech 28. října. Rukodělné trhy v KD Delta 5.–6. 12."},
+    "Vyškov|Masarykovo náměstí": {n:"Vánoční trhy",f:"2026-12-13",t:"2026-12-23",web:"https://www.vyskov-mesto.cz/",tags:["program"]},
+    "Blansko|Náměstí Republiky": {n:"Blanenské Vánoce",f:"2026-11-25",t:"2026-12-24",web:"https://www.kulturablansko.cz/",tags:["strom","program"]},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
