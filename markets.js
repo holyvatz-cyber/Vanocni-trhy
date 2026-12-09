@@ -682,3 +682,24 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 9. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Děčín|Masarykovo náměstí": {f:"2026-11-28",t:"2026-12-31",h:"denně od 13:00",web:"https://www.mmdecin.cz/deni-ve-meste/5629-advent-nabidne-trhy-rozsviceni-stromu-vanocni-ulicku-ci-stezku",tags:["strom","program"],
+      d:"Vánoční trhy na Masarykově náměstí a Vánoční ulička v Křížové ulici. Strom se rozsvítil 29. 11."},
+    "Česká Lípa|Náměstí T. G. Masaryka": {n:"Adventní trhy na náměstí",f:"2026-11-30",t:"2026-12-23",web:"https://www.cl-kultura.cz/",tags:["strom"],
+      d:"Adventní stánky na náměstí T. G. Masaryka po celý advent. Samostatné vánoční trhy v ambitu muzea 2.–6. 12."},
+    "Vsetín|Dolní náměstí": {n:"Advent na Vsetíně – náměstí Svobody",lat:49.3395,lng:17.9935,f:"2026-12-04",t:"2026-12-31",web:"https://www.dkvsetin.cz/prodejni-jarmarky-a-farmarske-trhy",tags:["strom","program"],
+      d:"Stánkový prodej na náměstí Svobody a adventní program až do Silvestra. Stromy se rozsvítily 29. 11."},
+    "Jindřichův Hradec|Náměstí Míru": {n:"Vánoční trhy na náměstí Míru",f:"2026-12-05",t:"2026-12-06",h:"5.–6. 12., 10:00–17:00",hv:1,web:"https://infocentrum.jh.cz/",
+      d:"Adventní víkend s vánočními trhy na náměstí a Zámeckými adventními dny na hradě a zámku."},
+    "Třeboň|Masarykovo náměstí": {n:"Adventní trhy",f:"2026-11-28",t:"2026-12-19",days:["2026-11-28","2026-12-12","2026-12-19"],h:"28. 11., 12. a 19. 12.",tags:["strom"],
+      d:"Adventní trhy na náměstí, 28. 11. s akcí Třeboň plná andělů a rozsvícením stromu. Řemeslné trhy na zámeckém nádvoří 5.–6. 12."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
