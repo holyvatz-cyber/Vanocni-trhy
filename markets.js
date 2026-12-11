@@ -703,3 +703,26 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 11. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Praha|Náměstí Jiřího z Poděbrad": {f:"2026-11-28",t:"2026-12-23",tags:["strom"]},
+    "Opolí|Rynek": {f:"2026-11-27",t:"2026-12-23",web:"https://www.opole.pl/"},
+    "Banská Bystrica|Námestie SNP": {f:"2026-11-27",t:"2026-12-31",web:"https://www.banskabystrica.sk/",tags:["strom","program"],
+      d:"Vánoční trhy na námestí SNP a námestí Š. Moysesa, stánky otevřené dlouho do večera. Strom se rozsvítil až na Mikuláše."},
+    "Trenčín|Mierové námestie": {f:"2026-11-27",t:"2026-12-23",tags:["strom","program"],
+      d:"Vánoční trhy na Mierovom námestí, Hviezdoslavově ulici a Štúrově náměstí. Trenčín je letos Evropským hlavním městem kultury."},
+    "Rothenburg ob der Tauber|Reiterlesmarkt": {f:"2026-11-20",t:"2026-12-23",h:"ne–čt 11–19, pá–so 11–20 (22. 11. zavřeno)",hv:1,web:"https://www.rothenburg-tourismus.de/reiterlesmarkt",
+      d:"Středověké městečko obehnané hradbami a jeho tradiční Reiterlesmarkt. Slavnostní zahájení s postavou Reiterle 27. 11. v 17:00."},
+    "Klagenfurt|Christkindlmarkt Neuer Platz": {f:"2026-11-14",t:"2026-12-24"},
+    "Villach|Hauptplatz": {n:"Villacher Advent",f:"2026-11-13",t:"2026-12-31",d:"Adventní trhy v centru Villachu: Marktadvent, Hüttenadvent a Kunstadvent."},
+    "Steyr|Christkindlmarkt": {n:"Adventdorf am Stadtplatz",f:"2026-11-13",t:"2026-12-24",
+      d:"Adventní vesnička na gotickém Stadtplatzu. Christkindlmarkt na Promenade běží do 20. 12., nedaleká obec Christkindl má vánoční poštu."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
