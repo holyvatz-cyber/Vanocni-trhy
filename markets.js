@@ -726,3 +726,29 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 13. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Katovice|Jarmark Bożonarodzeniowy": {f:"2026-11-20",t:"2027-01-10",web:"https://www.wkatowicach.eu/",tags:["kluziste","program"],
+      d:"Vánoční trh na Rynku a Placu Obrońców Katowic s kluzištěm a osmi tematickými víkendy. Samostatný trh v Nikiszowci jen 11.–13. 12."},
+    "Budyšín|Wenzelsmarkt": {f:"2026-11-27",t:"2026-12-22",h:"ne–čt 11–20, pá–so 11–21",hv:1,web:"https://www.wenzelsmarkt-bautzen.de/",
+      d:"643. ročník jednoho z nejstarších trhů v Německu na Hauptmarktu, Reichenstraße a Kornmarktu, s lužickosrbskými tradicemi."},
+    "Annaberg-Buchholz|Weihnachtsmarkt": {f:"2026-11-27",t:"2026-12-23"},
+    "Seiffen|Weihnachtsmarkt": {f:"2026-11-27",t:"2026-12-20"},
+    "Luhačovice|Lázeňské náměstí": {n:"Vánoční jarmark před radnicí",f:"2026-11-28",t:"2026-11-28",h:"jen 28. 11., 10:00–18:00",hv:1,tags:["strom"],
+      d:"Tradiční jednodenní vánoční jarmark s punčem, zabijačkovými specialitami a rozsvícením stromu."},
+    "Uherský Brod|Masarykovo náměstí": {n:"Kateřinský jarmark",f:"2026-11-27",t:"2026-11-28",h:"jen 27.–28. 11.",hv:1,tags:["strom"],
+      d:"19. ročník Kateřinského jarmarku, 28. 11. rozsvícení stromu."},
+    "Jeseník|Masarykovo náměstí": {n:"Adventní farmářské trhy",f:"2026-12-12",t:"2026-12-12",h:"jen 12. 12., 9:00–16:00",hv:1,web:"https://www.kudyznudy.cz/akce/adventni-jarmark-13"},
+    "Bohumín|Masarykovo náměstí": {n:"Vánoční jarmark",f:"2026-11-28",t:"2026-11-28",h:"jen 28. 11., 8:00–15:00",hv:1,web:"https://www.bohumin.cz/",tags:["deti"],
+      d:"Jednodenní jarmark s asi 70 stánky, dílničkami a Ježíškovou poštou na náměstí a ve foyer kina."},
+    "Nitra|Svätoplukovo námestie": {n:"Nitrianske vianočné mestečko",f:"2026-11-27",t:"2026-12-31",web:"https://nitra.sk/vianoce2026/",tags:["strom","program"],
+      d:"Třicet stánků na Svätoplukovom námestí. Slavnostní otevření 29. 11. se Světelným průvodem z Nitranského hradu."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
