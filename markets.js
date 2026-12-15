@@ -752,3 +752,29 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 15. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Znojmo|Masarykovo náměstí": {n:"Znojemský advent",f:"2026-11-29",t:"2026-12-31",web:"https://www.kudyznudy.cz/akce/znojemsky-advent-a-vanoce",tags:["kolo","program"],
+      d:"Znojemský advent na Masarykově náměstí: zimní kino, ovečky a vyhlídkové kolo."},
+    "Litomyšl|Smetanovo náměstí": {n:"Andělské adventní neděle",f:"2026-11-29",t:"2026-12-20",days:["2026-11-29","2026-12-06","2026-12-13","2026-12-20"],h:"jen adventní neděle",web:"https://www.litomysl.cz/",tags:["betlem","program","unesco"],
+      d:"Čtyři adventní neděle s gurmánským trhem, výstavou betlémů a programem na náměstí."},
+    "Augsburg|Christkindlesmarkt": {f:"2026-11-23",t:"2026-12-24",h:"ne–čt 10–20, pá–so 10–21:30 (24. 12. do 14)",hv:1,web:"https://www.augsburg.de/",tags:["program"]},
+    "St. Pölten|Rathausplatz": {n:"Christkindlmarkt am Rathausplatz",f:"2026-11-20",t:"2026-12-23",h:"po–čt 16–21, pá–ne 13–21",hv:1},
+    "Lodž|Ulica Piotrkowska": {f:"2026-11-28",t:"2026-12-23",d:"Jarmark na ulici Piotrkowské mezi pasážemi Rubinsteina a Schillera."},
+    "Lublin|Plac Zamkowy": {n:"Jarmark Bożonarodzeniowy – Staré Město",f:"2026-12-17",t:"2026-12-20"},
+    "Štětín|Plac Solidarności": {n:"Jarmark Bożonarodzeniowy – Plac Lotników",lat:53.4302,lng:14.5487,f:"2026-11-27",t:"2026-12-22",
+      d:"Vánoční trh na Placu Lotników, placu Adamowicza a Aleji Kwiatowej."},
+    "Jelenia Góra|Plac Ratuszowy": {f:"2026-12-11",t:"2026-12-13"},
+    "Prešov|Hlavná ulica": {f:"2026-11-25",t:"2026-12-31",days:["2026-11-25","2026-11-26","2026-11-27","2026-11-28","2026-11-29","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04","2026-12-05","2026-12-06","2026-12-07","2026-12-08","2026-12-09","2026-12-10","2026-12-11","2026-12-12","2026-12-13","2026-12-14","2026-12-15","2026-12-16","2026-12-17","2026-12-18","2026-12-19","2026-12-20","2026-12-21","2026-12-22","2026-12-23","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30","2026-12-31"],web:"https://www.gopresov.sk/",tags:["strom"],
+      d:"Vánoční trhy na Hlavnej ulici, slavnostní otevření 25. 11. Na Štědrý den a 25. 12. zavřeno, pak pokračují do 31. 12."},
+    "Banská Štiavnica|Vianočné trhy": {n:"Štjavnycký vjanočný jarmok (Kammerhof)",f:"2026-12-11",t:"2026-12-12",h:"jen 11.–12. 12.",hv:1,tags:["unesco"],
+      d:"Řemeslný vánoční jarmark v historickém Kammerhofu v hornickém městě UNESCO."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
