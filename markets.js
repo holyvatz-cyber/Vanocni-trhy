@@ -778,3 +778,18 @@ window.COUNTRIES = {CZ:{flag:"🇨🇿",name:"Česko"},DE:{flag:"🇩🇪",name:
     Object.assign(m, o); m.v = 1; delete m.est;
   }
 })();
+
+/* ---------- Verified 2026/27 data: update 17. 12. 2026 ---------- */
+(() => {
+  const U = {
+    "Toruň|Rynek Staromiejski": {f:"2026-11-20",t:"2027-01-06",tags:["unesco"],
+      d:"Asi stovka stánků na Rynku Staromiejskim v gotickém městě UNESCO, s perníkovými atrakcemi – Toruň je proslulá perníkem."},
+    "Hranice|Masarykovo náměstí": {n:"Vánoce v Hranicích",f:"2026-11-27",t:"2026-12-20",web:"https://www.kudyznudy.cz/akce/vanoce-v-hranicich-1",tags:["betlem","kluziste","strom"],
+      d:"Vánoční trhy a kulturní program na Masarykově náměstí, nový dřevěný betlém v životní velikosti a bruslení zdarma."},
+  };
+  for (const m of window.MARKETS){
+    const o = U[m.c + "|" + m.n];
+    if (!o) continue;
+    Object.assign(m, o); m.v = 1; delete m.est;
+  }
+})();
